@@ -11,12 +11,12 @@ Une **Progressive Web App (PWA)** festive, ludique et installable sur téléphon
 - **Deux modes de jeu au choix** :
   - **Pass & Play** (idéal téléphone en mode portrait) : on se passe l’appareil à tour de rôle, en 1 vs 1 ou en équipes.
   - **Face-à-Face Tablette** : l’appareil reste posé à plat au centre, avec scores tête-bêche et rotation fluide à 180° de la carte active vers le lecteur du tour.
-- **173 blagues francophones courtes et drôles** réparties en 5 catégories :
-  - 🧔 **Classiques de Papa** : 36 blagues (tout public)
-  - 🎭 **Jeux de mots** : 40 blagues (tout public)
-  - 🦆 **Animaux & Nature** : 38 blagues (tout public)
-  - 🤪 **Absurde & Courtes** : 32 blagues (tout public)
-  - 🌶️ **Entre amis / Plus piquant** : 27 blagues (désactivé par défaut, activable via un interrupteur dédié)
+- **500 blagues francophones courtes et drôles** réparties en 5 catégories :
+  - 🧔 **Classiques de Papa** : 110 blagues (tout public)
+  - 🎭 **Jeux de mots** : 125 blagues (tout public)
+  - 🦆 **Animaux & Nature** : 105 blagues (tout public)
+  - 🤪 **Absurde & Courtes** : 90 blagues (tout public)
+  - 🌶️ **Entre amis / Plus piquant** : 70 blagues (désactivé par défaut, activable via un interrupteur dédié)
 - **Combat de blagues complet** :
   - Carte tactile interactive avec **retournement 3D** pour révéler la chute.
   - Compteur de points visuel (objectif **5**, **7** ou **10 points**), séries/combos (`🔥 ×2`), bouton **Passer** et mise en **Favori**.
@@ -53,7 +53,7 @@ npm start
 ## 🧪 Tests automatisés
 
 Les tests couvrent :
-- L’intégrité du catalogue (au moins 150 blagues, identifiants uniques, aucun doublon normalisé, longueur courte, répartition équilibrée, séparation stricte `spicy`).
+- L’intégrité du catalogue (500 blagues exactes, identifiants uniques, aucun doublon normalisé, longueur courte, répartition équilibrée, séparation stricte `spicy`).
 - Le moteur de jeu (filtrage strict de la catégorie *Entre amis* par défaut, tirage Fisher-Yates sans répétition avec remise à zéro du cycle, calcul des scores, combos, rotation des joueurs et condition de victoire).
 
 ## 📄 Licence

@@ -10,8 +10,8 @@ function normalizeText(value: string): string {
 }
 
 describe('Catalogue de blagues', () => {
-  it('contient au moins 150 blagues', () => {
-    expect(JOKES.length).toBeGreaterThanOrEqual(150);
+  it('contient exactement 500 blagues', () => {
+    expect(JOKES.length).toBe(500);
   });
 
   it('a des identifiants uniques', () => {
@@ -39,7 +39,16 @@ describe('Catalogue de blagues', () => {
     }
   });
 
-  it('répartit au moins 20 blagues dans chacune des 5 catégories', () => {
+  it("n'a aucun doublon sur le couple amorce + chute normalisé", () => {
+    const seen = new Map<string, string>();
+    for (const joke of JOKES) {
+      const key = normalizeText(`${joke.setup}${joke.punchline}`);
+      expect(seen.has(key), `Doublon complet entre ${seen.get(key)} et ${joke.id}`).toBe(false);
+      seen.set(key, joke.id);
+    }
+  });
+
+  it('répartit au moins 70 blagues dans chacune des 5 catégories', () => {
     const counts = new Map<JokeCategoryId, number>();
     for (const cat of CATEGORIES) {
       counts.set(cat.id, 0);
@@ -48,7 +57,7 @@ describe('Catalogue de blagues', () => {
       counts.set(joke.category, (counts.get(joke.category) ?? 0) + 1);
     }
     for (const cat of CATEGORIES) {
-      expect(counts.get(cat.id) ?? 0, `Catégorie ${cat.id}`).toBeGreaterThanOrEqual(20);
+      expect(counts.get(cat.id) ?? 0, `Catégorie ${cat.id}`).toBeGreaterThanOrEqual(70);
     }
   });
 
