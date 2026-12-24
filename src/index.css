@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #fff8eb;
+  --cream-strong: #ffefd1;
+  --ink: #1b2432;
+  --ink-muted: #515e73;
+  --coral: #ff5a36;
+  --coral-dark: #d93f1f;
+  --teal: #00a896;
+  --teal-dark: #007f72;
+  --gold: #ffb703;
+  --gold-soft: #fff2c6;
+  --spicy: #d6285a;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+/* Subtle festive board-game polka pattern */
+.bg-board-pattern {
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(rgba(255, 90, 54, 0.11) 1.6px, transparent 1.6px),
+    radial-gradient(rgba(0, 168, 150, 0.1) 1.6px, transparent 1.6px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Tactile board-game card & button styles */
+.neo-card {
+  background-color: #ffffff;
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+.neo-card-sm {
+  background-color: #ffffff;
+  border: 2px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.neo-btn {
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.neo-btn:hover:not(:disabled) {
+  filter: brightness(1.03);
+}
+
+.neo-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.neo-btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.neo-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 3D card flip */
+.card-perspective {
+  perspective: 1400px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 28px;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+/* Safe area helpers */
+.safe-pad-top {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+
+.safe-pad-bottom {
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+
+/* Tabletop smooth 180deg rotation */
+.tabletop-rotator {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+.animate-floaty {
+  animation: floaty 3.2s ease-in-out infinite;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pulseHint {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+.animate-pulse-hint {
+  animation: pulseHint 2.2s ease-in-out infinite;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .card-inner,
+  .tabletop-rotator,
+  .neo-btn {
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-floaty,
+  .animate-pop-in,
+  .animate-pulse-hint {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,16 @@
+.git/
+.env
+.env.*
+.cache/
+.turbo/
+coverage/
+*.map
+*.d.ts
+*.tsbuildinfo
+src/
+vitest.config.*
+tsconfig*.json
+vite.config.*
+README.md
+.gitignore
+.firebaserc
