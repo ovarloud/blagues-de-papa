@@ -1,4 +1,6 @@
 const CACHE_NAME = '__CACHE_VERSION__';
+const BASE_URL = __BASE_URL__;
+const INDEX_URL = BASE_URL + 'index.html';
 const PRECACHE_URLS = __PRECACHE_URLS__;
 
 self.addEventListener('install', (event) => {
@@ -39,11 +41,11 @@ self.addEventListener('fetch', (event) => {
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put(INDEX_URL, copy));
           }
           return response;
         })
-        .catch(() => caches.match('/index.html').then((cached) => cached || caches.match('/')))
+        .catch(() => caches.match(INDEX_URL).then((cached) => cached || caches.match(BASE_URL)))
     );
     return;
   }
@@ -60,7 +62,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match('/index.html'));
+        .catch(() => caches.match(INDEX_URL));
     })
   );
 });

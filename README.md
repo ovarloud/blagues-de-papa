@@ -2,6 +2,8 @@
 
 Une **Progressive Web App (PWA)** festive, ludique et installable sur téléphone ou tablette pour jouer au célèbre face-à-face **« Les Blagues de Papa »** en famille ou entre amis — **100 % jouable hors-ligne**.
 
+👉 **Jouer en ligne : [https://ovarloud.github.io/blagues-de-papa/](https://ovarloud.github.io/blagues-de-papa/)**
+
 ![Modes Pass & Play et Face-à-Face Tablette](public/favicon.svg)
 
 ## ✨ Fonctionnalités
